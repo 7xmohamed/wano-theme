@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#242e48"/>
+      <stop offset="0.5" stop-color="#1d2436"/>
+      <stop offset="1" stop-color="#10151f"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.45" stop-color="#ffcc66" stop-opacity="0.30"/>
+      <stop offset="0.78" stop-color="#ffcc66" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffcc66" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.36" r="0.72">
+      <stop offset="0" stop-color="#ffe6ad"/>
+      <stop offset="0.45" stop-color="#ffd580"/>
+      <stop offset="0.8" stop-color="#ffc45c"/>
+      <stop offset="1" stop-color="#f0a84f"/>
+    </radialGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2335"/>
+      <stop offset="1" stop-color="#131926"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0.6" stop-color="#0a0d16" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0a0d16" stop-opacity="0.45"/>
+    </radialGradient>
+    <path id="petal" d="M0 0 C-9 -8 -11 -22 -4 -30 Q0 -35 4 -30 C11 -22 9 -8 0 0 Z"/>
+  </defs>
+
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="7" y="7" width="498" height="498" rx="106" fill="none" stroke="#39425f" stroke-width="2" opacity="0.8"/>
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#vignette)"/>
+
+  <circle cx="256" cy="246" r="196" fill="url(#halo)"/>
+  <circle cx="256" cy="246" r="148" fill="url(#sun)"/>
+  <circle cx="256" cy="246" r="147" fill="none" stroke="#ffe6ad" stroke-width="2" opacity="0.45"/>
+
+  <path d="M150 340 C 182 328 208 350 240 340 C 272 330 298 352 330 342 C 348 336 360 334 368 336"
+        fill="none" stroke="#1a2131" stroke-width="7" stroke-linecap="round" opacity="0.32"/>
+  <path d="M164 362 C 190 354 214 370 246 360 C 278 350 304 372 336 362"
+        fill="none" stroke="#1a2131" stroke-width="6" stroke-linecap="round" opacity="0.20"/>
+
+  <g fill="url(#ink)">
+    <path d="M118 140 C132 150 160 158 196 158 L316 158 C352 158 380 150 394 140 L394 162 C380 174 352 182 316 182 L196 182 C160 182 132 174 118 162 Z"/>
+    <rect x="164" y="214" width="184" height="20" rx="5"/>
+    <rect x="242" y="182" width="28" height="32" rx="4"/>
+    <path d="M162 378 L196 378 L212 234 L188 234 Z"/>
+    <path d="M350 378 L316 378 L300 234 L324 234 Z"/>
+    <rect x="150" y="372" width="56" height="14" rx="6"/>
+    <rect x="306" y="372" width="56" height="14" rx="6"/>
+  </g>
+  <circle cx="256" cy="198" r="6" fill="#ffd580"/>
+
+  <g fill="#f4bccb">
+    <use href="#petal" transform="translate(404 122) rotate(46) scale(1.25)"/>
+    <use href="#petal" transform="translate(106 344) rotate(-140) scale(1.05)" opacity="0.9"/>
+    <use href="#petal" transform="translate(414 356) rotate(126) scale(0.8)" opacity="0.85"/>
+  </g>
+</svg>

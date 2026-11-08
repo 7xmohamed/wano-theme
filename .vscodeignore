@@ -1,0 +1,13 @@
+.vscode/**
+.vscode-test/**
+test-samples/**
+scripts/**
+images/wano-logo.svg
+.gitignore
+.git/**
+**/*.map
+**/*.vsix
+node_modules/**
+.DS_Store
+Thumbs.db
+*.log

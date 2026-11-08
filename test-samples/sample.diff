@@ -1,0 +1,18 @@
+*** sample.ts
+--- a/sample.ts
++++ b/sample.ts
+@@ -1,8 +1,10 @@
+-const MAX_RETRIES = 2;
++const MAX_RETRIES = 3;
+ const greeting = `Hello, ${"Wano"}!`;
+ 
+ function fetchUser(id: UserId): Promise<User> {
+-  return Promise.reject(new Error("not implemented"));
++  // Simulated network call
++  return Promise.resolve({
++    id,
++    name: "Aiko",
++    active: true,
++    roles: ["editor", "viewer"],
++  });
+ }

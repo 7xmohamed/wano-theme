@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wano HTML Sample</title>
+    <link rel="stylesheet" href="sample.css" />
+  </head>
+  <body>
+    <!-- Landmark structure for theme inspection -->
+    <header class="site-header">
+      <h1 id="brand">Wano</h1>
+      <nav aria-label="Primary">
+        <a href="#palette">Palette</a>
+        <a href="#tokens">Tokens</a>
+      </nav>
+    </header>
+    <main id="app-root">
+      <article class="card" data-theme="wano">
+        <h2>Indigo ink</h2>
+        <p>Calm surfaces, restrained accents, readable code.</p>
+        <button type="button" disabled>Coming soon</button>
+      </article>
+    </main>
+    <script>
+      // Inline script tokens
+      const brand = document.getElementById("brand");
+      console.log(brand && brand.textContent);
+    </script>
+  </body>
+</html>

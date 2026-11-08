@@ -1,0 +1,52 @@
+{
+  "name": "wano-theme",
+  "displayName": "Wano",
+  "description": "A dark VS Code theme with deep indigo-navy surfaces, warm paper text, and Japanese-inspired accents.",
+  "version": "0.1.0",
+  "publisher": "7xmohamed",
+  "author": "7xmohamed",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "color-theme",
+    "wano",
+    "one-piece",
+    "indigo",
+    "readable",
+    "accessibility",
+    "japanese"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Wano",
+        "uiTheme": "vs-dark",
+        "path": "./themes/wano-color-theme.json"
+      }
+    ]
+  },
+  "galleryBanner": {
+    "color": "#171d2c",
+    "theme": "dark"
+  },
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/7xmohamed/wano-theme"
+  },
+  "bugs": {
+    "url": "https://github.com/7xmohamed/wano-theme/issues"
+  },
+  "homepage": "https://github.com/7xmohamed/wano-theme#readme",
+  "scripts": {
+    "check-contrast": "node scripts/check-contrast.js",
+    "package": "npx --yes @vscode/vsce package"
+  }
+}

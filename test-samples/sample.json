@@ -1,0 +1,24 @@
+{
+  "name": "wano-theme",
+  "version": "0.0.1",
+  "private": true,
+  "palette": {
+    "editorBackground": "#242838",
+    "foreground": "#e3dfd6",
+    "keyword": "#f0c4ce",
+    "function": "#f0d49a",
+    "type": "#8ed4b2",
+    "string": "#f0c09a",
+    "number": "#f0a878",
+    "property": "#b4d0f2",
+    "comment": "#a8a49b"
+  },
+  "features": ["semanticHighlighting", "terminalAnsi", "diffColors"],
+  "contrast": {
+    "mainTextMin": 4.5,
+    "commentTarget": [4.5, 5.5]
+  },
+  "enabled": true,
+  "retries": 3,
+  "notes": null
+}
