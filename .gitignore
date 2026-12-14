@@ -1,6 +1,7 @@
 node_modules/
 *.vsix
 *.log
+reports/
 .DS_Store
 Thumbs.db
 .vscode-test/

@@ -1,6 +1,7 @@
 .vscode/**
 .vscode-test/**
 test-samples/**
+reports/**
 scripts/**
 images/wano-logo.svg
 .gitignore

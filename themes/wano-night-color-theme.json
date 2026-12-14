@@ -1,6 +1,6 @@
 {
   "$schema": "vscode://schemas/color-theme",
-  "name": "Wano",
+  "name": "Wano Night",
   "type": "dark",
   "colors": {
     "foreground": "#e3dfd6",

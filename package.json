@@ -1,8 +1,8 @@
 {
   "name": "wano-theme",
   "displayName": "Wano",
-  "description": "A dark VS Code theme with deep indigo-navy surfaces, warm paper text, and Japanese-inspired accents.",
-  "version": "0.1.0",
+  "description": "A pair of VS Code themes inspired by Wano: a dark indigo-ink theme and a clean white light theme, with Japanese-inspired accents.",
+  "version": "0.2.0",
   "publisher": "7xmohamed",
   "author": "7xmohamed",
   "license": "MIT",
@@ -15,6 +15,7 @@
   "keywords": [
     "theme",
     "dark",
+    "light",
     "color-theme",
     "wano",
     "one-piece",
@@ -26,9 +27,14 @@
   "contributes": {
     "themes": [
       {
-        "label": "Wano",
+        "label": "Wano Night",
         "uiTheme": "vs-dark",
-        "path": "./themes/wano-color-theme.json"
+        "path": "./themes/wano-night-color-theme.json"
+      },
+      {
+        "label": "Wano Daylight",
+        "uiTheme": "vs-light",
+        "path": "./themes/wano-daylight-color-theme.json"
       }
     ]
   },

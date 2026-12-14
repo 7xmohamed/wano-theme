@@ -1,14 +1,20 @@
 #!/usr/bin/env node
 /**
- * Reads themes/wano-color-theme.json and reports WCAG 2.1 contrast ratios
+ * Reads one or both Wano theme files and reports WCAG 2.1 contrast ratios
  * for syntax roles and key UI text colors against their backgrounds.
  * Exits with code 1 if any main text color is below 4.5:1.
+ *
+ * Usage: node scripts/check-contrast.js [path/to/theme.json]
+ * Without an argument, checks both themes.
  */
 
 const fs = require("fs");
 const path = require("path");
 
-const THEME_PATH = path.join(__dirname, "..", "themes", "wano-color-theme.json");
+const DEFAULT_THEMES = [
+  path.join(__dirname, "..", "themes", "wano-night-color-theme.json"),
+  path.join(__dirname, "..", "themes", "wano-daylight-color-theme.json"),
+];
 const MIN_MAIN = 4.5;
 
 function stripHash(hex) {
@@ -77,21 +83,21 @@ function findTokenColor(tokenColors, nameIncludes) {
   return entry && entry.settings ? entry.settings.foreground : null;
 }
 
-function loadTheme() {
-  const raw = fs.readFileSync(THEME_PATH, "utf8");
+function loadTheme(themePath) {
+  const raw = fs.readFileSync(themePath, "utf8");
   return JSON.parse(raw);
 }
 
-function main() {
-  const theme = loadTheme();
+function main(themePath) {
+  const theme = loadTheme(themePath);
   const colors = theme.colors || {};
   const tokenColors = theme.tokenColors || [];
   const semantic = theme.semanticTokenColors || {};
 
   const editorBg = colors["editor.background"];
   if (!editorBg) {
-    console.error("Missing editor.background");
-    process.exit(1);
+    console.error(`Missing editor.background in ${themePath}`);
+    return ["editor.background"];
   }
 
   const syntaxRoles = [
@@ -248,7 +254,7 @@ function main() {
   const rows = [...syntaxRoles, ...uiChecks].filter((r) => r.fg && r.bg);
 
   console.log("Wano contrast report");
-  console.log(`Theme: ${THEME_PATH}`);
+  console.log(`Theme: ${themePath}`);
   console.log(`Minimum for main text: ${MIN_MAIN}:1 (WCAG AA)\n`);
 
   const header =
@@ -334,11 +340,20 @@ function main() {
   console.log("");
   if (failures.length) {
     console.error(`FAILED: ${failures.length} issue(s): ${failures.join(", ")}`);
-    process.exit(1);
+  } else {
+    console.log("PASSED: all main text colors meet >= 4.5:1.");
   }
-
-  console.log("PASSED: all main text colors meet >= 4.5:1.");
-  process.exit(0);
+  return failures;
 }
 
-main();
+const themePaths = process.argv[2]
+  ? [path.resolve(process.argv[2])]
+  : DEFAULT_THEMES;
+
+let failed = false;
+for (const themePath of themePaths) {
+  const failures = main(themePath);
+  failed = failed || failures.length > 0;
+  console.log("");
+}
+process.exit(failed ? 1 : 0);
